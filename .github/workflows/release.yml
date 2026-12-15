@@ -156,6 +156,7 @@ jobs:
           PY
 
   publish-pypi:
+    if: vars.PUBLISH_PYPI != 'false'
     needs: [validate, verify-release-version]
     runs-on: ubuntu-latest
     permissions:
@@ -265,6 +266,7 @@ jobs:
           PY
 
   publish-crates-io:
+    if: vars.PUBLISH_CRATES != 'false'
     needs: [validate, verify-release-version]
     runs-on: ubuntu-latest
     environment: crates-io
