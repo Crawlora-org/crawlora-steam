@@ -1,0 +1,4535 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "steam.AchievementsResponse": {
+      "properties": {
+        "achievements": {
+          "description": "Achievements of the app with their global unlock percentage, most unlocked first.",
+          "items": {
+            "$ref": "#/definitions/steam.GlobalAchievement"
+          },
+          "type": "array"
+        },
+        "appid": {
+          "description": "Steam app id the achievements belong to.",
+          "type": "string"
+        },
+        "count": {
+          "description": "Number of achievements returned.",
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.AppDetails": {
+      "properties": {
+        "achievements_total": {
+          "description": "Total number of achievements the app has.",
+          "type": "integer"
+        },
+        "appid": {
+          "description": "Steam app id.",
+          "type": "integer"
+        },
+        "background": {
+          "description": "URL of the background image on the store page.",
+          "type": "string"
+        },
+        "capsule_image": {
+          "description": "URL of the capsule image used on store listings.",
+          "type": "string"
+        },
+        "categories": {
+          "description": "Steam store categories assigned to the app, each with an id and a name.",
+          "items": {
+            "$ref": "#/definitions/steam.IDName"
+          },
+          "type": "array"
+        },
+        "content_descriptor_ids": {
+          "description": "ContentDescriptorIDs are Steam's mature-content flag ids (e.g. 1 nudity, 3\nadult content, 5 strong violence) — the store's own age/adult markers.",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "controller_support": {
+          "description": "Level of controller support Steam lists for the app.",
+          "type": "string"
+        },
+        "developers": {
+          "description": "Names of the developers of the app.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dlc": {
+          "description": "Steam app ids of the downloadable content for the app.",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every appdetails field this response does not model as its own member,\nmirroring the shape of the upstream data object: the full and short descriptions\n(about_the_game, detailed_description), pc/mac/linux requirements, legal notice, DRM and\naccount notices, support info, ratings, the full screenshots and movies lists, achievements\nhighlights, package groups, demos and any field Steam adds later.",
+          "type": "object"
+        },
+        "genres": {
+          "description": "Genres assigned to the app, each with an id and a name.",
+          "items": {
+            "$ref": "#/definitions/steam.IDName"
+          },
+          "type": "array"
+        },
+        "header_image": {
+          "description": "URL of the header image on the store page.",
+          "type": "string"
+        },
+        "is_free": {
+          "description": "Whether the app is free to play or free to own.",
+          "type": "boolean"
+        },
+        "metacritic": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.Metacritic"
+            }
+          ],
+          "description": "Metacritic score and link for the app. Omitted when the store shows none."
+        },
+        "movies": {
+          "description": "Number of videos on the store page.",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name of the app on the Steam store.",
+          "type": "string"
+        },
+        "packages": {
+          "description": "Ids of the Steam packages that include the app. Use them with the package endpoint.",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "platforms": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.Platforms"
+            }
+          ],
+          "description": "Operating systems the app supports."
+        },
+        "price_overview": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.Price"
+            }
+          ],
+          "description": "Current price of the app. Omitted when the store shows no price."
+        },
+        "publishers": {
+          "description": "Names of the publishers of the app.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "recommendations": {
+          "description": "Total number of user recommendations the app has on Steam.",
+          "type": "integer"
+        },
+        "release_date": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.AppRelease"
+            }
+          ],
+          "description": "Release information of the app."
+        },
+        "required_age": {
+          "description": "Minimum age in years that Steam requires to view the app.",
+          "type": "integer"
+        },
+        "screenshots": {
+          "description": "Number of screenshots on the store page.",
+          "type": "integer"
+        },
+        "short_description": {
+          "description": "Short description of the app from the store page, as plain text.",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "supported_languages": {
+          "description": "Languages the app supports, as listed on the store page.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Kind of store item, such as `game`.",
+          "type": "string"
+        },
+        "website": {
+          "description": "URL of the app's official website.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.AppRelease": {
+      "properties": {
+        "coming_soon": {
+          "description": "Whether the app has not been released yet.",
+          "type": "boolean"
+        },
+        "date": {
+          "description": "Release date as the store displays it.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.CategoryBrowseResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the upstream response members this response does not model, such as\nstore items Steam marked unavailable or invisible (under `skipped_store_items`) and any\nfield Steam adds to the response metadata.",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/steam.CategoryItem"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "tag_id": {
+          "type": "integer"
+        },
+        "tag_name": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.CategoryItem": {
+      "properties": {
+        "appid": {
+          "type": "integer"
+        },
+        "developers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every store-item field this response does not model as its own member,\nmirroring the shape of the upstream store item: category ids, tag ids, review summaries\nbeyond the filtered one, basic-info capsule fields, assets, purchase options and any\nfield Steam adds later.",
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "platforms": {
+          "$ref": "#/definitions/steam.Platforms"
+        },
+        "price_overview": {
+          "$ref": "#/definitions/steam.Price"
+        },
+        "publishers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "release_date_unix": {
+          "type": "integer"
+        },
+        "review_count": {
+          "type": "integer"
+        },
+        "review_percent_positive": {
+          "type": "integer"
+        },
+        "review_summary": {
+          "type": "string"
+        },
+        "short_description": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/steam.WeightedTag"
+          },
+          "type": "array"
+        },
+        "type": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.ChartRank": {
+      "properties": {
+        "appid": {
+          "type": "integer"
+        },
+        "concurrent_in_game": {
+          "type": "integer"
+        },
+        "last_week_rank": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "peak_in_game": {
+          "type": "integer"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "review_summary": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.ChartResponse": {
+      "properties": {
+        "chart": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "enriched": {
+          "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Steam sent.",
+          "type": "object"
+        },
+        "ranks": {
+          "items": {
+            "$ref": "#/definitions/steam.ChartRank"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "updated_unix": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.CommunityRecommendationsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "review_filter": {
+          "type": "string"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/steam.CommunityReview"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.CommunityReview": {
+      "properties": {
+        "appid": {
+          "type": "string"
+        },
+        "author_name": {
+          "type": "string"
+        },
+        "author_profile_url": {
+          "type": "string"
+        },
+        "helpful": {
+          "type": "string"
+        },
+        "playtime": {
+          "type": "string"
+        },
+        "recommendation_id": {
+          "type": "string"
+        },
+        "review_excerpt": {
+          "type": "string"
+        },
+        "review_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.FeaturedBucket": {
+      "properties": {
+        "count": {
+          "description": "Number of items in the bucket.",
+          "type": "integer"
+        },
+        "id": {
+          "description": "Id of the bucket, as Steam names it.",
+          "type": "string"
+        },
+        "items": {
+          "description": "Items in the bucket.",
+          "items": {
+            "$ref": "#/definitions/steam.FeaturedItem"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Display name of the bucket.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.FeaturedCategoriesResponse": {
+      "properties": {
+        "coming_soon": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.FeaturedBucket"
+            }
+          ],
+          "description": "Bucket of upcoming releases."
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Steam sent.",
+          "type": "object"
+        },
+        "new_releases": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.FeaturedBucket"
+            }
+          ],
+          "description": "Bucket of new releases."
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "specials": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.FeaturedBucket"
+            }
+          ],
+          "description": "Bucket of items currently on special offer."
+        },
+        "top_sellers": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.FeaturedBucket"
+            }
+          ],
+          "description": "Bucket of the store's top-selling items."
+        }
+      },
+      "type": "object"
+    },
+    "steam.FeaturedItem": {
+      "properties": {
+        "currency": {
+          "description": "Currency code of the prices, such as `USD`.",
+          "type": "string"
+        },
+        "discount_percent": {
+          "description": "Discount currently applied, as a percentage.",
+          "type": "integer"
+        },
+        "discounted": {
+          "description": "Whether the item is currently discounted.",
+          "type": "boolean"
+        },
+        "final_price": {
+          "description": "Price after any discount, in minor currency units such as cents.",
+          "type": "integer"
+        },
+        "header_image": {
+          "description": "URL of the item's header image.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Steam id of the featured item.",
+          "type": "integer"
+        },
+        "linux_available": {
+          "description": "Whether the item is available on Linux.",
+          "type": "boolean"
+        },
+        "mac_available": {
+          "description": "Whether the item is available on macOS.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Name of the featured item.",
+          "type": "string"
+        },
+        "original_price": {
+          "description": "Price before any discount, in minor currency units such as cents.",
+          "type": "integer"
+        },
+        "type": {
+          "description": "Numeric type code Steam gives the featured item.",
+          "type": "integer"
+        },
+        "windows_available": {
+          "description": "Whether the item is available on Windows.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "steam.FeaturedResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Steam sent.",
+          "type": "object"
+        },
+        "featured_linux": {
+          "description": "Items featured for Linux players.",
+          "items": {
+            "$ref": "#/definitions/steam.FeaturedItem"
+          },
+          "type": "array"
+        },
+        "featured_mac": {
+          "description": "Items featured for macOS players.",
+          "items": {
+            "$ref": "#/definitions/steam.FeaturedItem"
+          },
+          "type": "array"
+        },
+        "featured_win": {
+          "description": "Items featured for Windows players.",
+          "items": {
+            "$ref": "#/definitions/steam.FeaturedItem"
+          },
+          "type": "array"
+        },
+        "large_capsules": {
+          "description": "Large spotlight capsules shown on the store front page.",
+          "items": {
+            "$ref": "#/definitions/steam.FeaturedItem"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GlobalAchievement": {
+      "properties": {
+        "name": {
+          "description": "Achievement identifier as Steam lists it, such as `TF_PLAY_GAME_EVERYCLASS`.",
+          "type": "string"
+        },
+        "percent": {
+          "description": "Percentage of all players who have unlocked the achievement.",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideAuthorApp": {
+      "properties": {
+        "appid": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideAuthorDiscoveryResponse": {
+      "properties": {
+        "apps": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideAuthorApp"
+          },
+          "type": "array"
+        },
+        "interface_languages": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideFilterValue"
+          },
+          "type": "array"
+        },
+        "page_sizes": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "views": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideAuthorView"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideAuthorListResponse": {
+      "properties": {
+        "appid": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "guides": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideCard"
+          },
+          "type": "array"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "has_previous_page": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "view": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideAuthorView": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideCard": {
+      "properties": {
+        "app_name": {
+          "type": "string"
+        },
+        "appid": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "author_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideComment": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "author_id": {
+          "type": "string"
+        },
+        "avatar_url": {
+          "type": "string"
+        },
+        "html": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "posted_at": {
+          "type": "string"
+        },
+        "profile_url": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideCommentsResponse": {
+      "properties": {
+        "comments": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideComment"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "guide_id": {
+          "type": "string"
+        },
+        "has_upvoted": {
+          "type": "integer"
+        },
+        "owner_id": {
+          "type": "string"
+        },
+        "page_size": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "thread_name": {
+          "type": "string"
+        },
+        "time_last_post": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "upvotes": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideDetail": {
+      "properties": {
+        "appid": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "description_html": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "owner_id": {
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideSection"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideTag"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideDiscoveryResponse": {
+      "properties": {
+        "appid": {
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideFilterValue"
+          },
+          "type": "array"
+        },
+        "interface_languages": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideFilterValue"
+          },
+          "type": "array"
+        },
+        "languages": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideFilterValue"
+          },
+          "type": "array"
+        },
+        "page_sizes": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideFilterValue"
+          },
+          "type": "array"
+        },
+        "total_categories": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideFeaturedResponse": {
+      "properties": {
+        "guides": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideCard"
+          },
+          "type": "array"
+        },
+        "guides_created": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideFilterValue": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "group": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideListResponse": {
+      "properties": {
+        "appid": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "guides": {
+          "items": {
+            "$ref": "#/definitions/steam.GuideCard"
+          },
+          "type": "array"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "has_previous_page": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "term": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideSection": {
+      "properties": {
+        "html": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.GuideTag": {
+      "properties": {
+        "group": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.HistogramBucket": {
+      "properties": {
+        "date": {
+          "description": "Start of the bucket, in Unix seconds.",
+          "type": "integer"
+        },
+        "recommendations_down": {
+          "description": "Number of negative recommendations in the bucket.",
+          "type": "integer"
+        },
+        "recommendations_up": {
+          "description": "Number of positive recommendations in the bucket.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.IDName": {
+      "properties": {
+        "description": {
+          "description": "Display name of the item, such as a category, genre or app name.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Id of the item.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.ItemsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the upstream store items Steam marked unavailable or invisible, which\nhave no row of their own (under `skipped_store_items`) and any response member this\nresponse does not model.",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/steam.CategoryItem"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.Metacritic": {
+      "properties": {
+        "score": {
+          "description": "Metacritic score of the app, out of 100.",
+          "type": "integer"
+        },
+        "url": {
+          "description": "URL of the app's page on Metacritic.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.NewsItem": {
+      "properties": {
+        "author": {
+          "description": "Name of the post's author.",
+          "type": "string"
+        },
+        "contents": {
+          "description": "Body text of the post, shortened to the requested maximum length.",
+          "type": "string"
+        },
+        "date": {
+          "description": "Time the post was published, in Unix seconds.",
+          "type": "integer"
+        },
+        "feedlabel": {
+          "description": "Label of the news feed the post came from, such as `Community Announcements`.",
+          "type": "string"
+        },
+        "feedname": {
+          "description": "Name of the news feed the post came from, such as `steam_community_announcements`.",
+          "type": "string"
+        },
+        "gid": {
+          "description": "Unique id of the news post.",
+          "type": "string"
+        },
+        "is_external_url": {
+          "description": "Whether Steam flags the post's `url` as an external link.",
+          "type": "boolean"
+        },
+        "tags": {
+          "description": "Tags Steam attaches to the post, such as `patchnotes`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Headline of the news post.",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the news post.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.NewsResponse": {
+      "properties": {
+        "appid": {
+          "description": "Steam app id the news belongs to.",
+          "type": "string"
+        },
+        "count": {
+          "description": "Number of news posts returned.",
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Steam sent.",
+          "type": "object"
+        },
+        "items": {
+          "description": "News posts for the app.",
+          "items": {
+            "$ref": "#/definitions/steam.NewsItem"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.PackageDetails": {
+      "properties": {
+        "apps": {
+          "description": "Apps included in the package. Each item has the app id in `id` and the app name in `description`.",
+          "items": {
+            "$ref": "#/definitions/steam.IDName"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every packagedetails field this response does not model as its own member,\nmirroring the shape of the upstream data object: page and small-logo images, the package\nbackground, controller support, page content and any field Steam adds later.",
+          "type": "object"
+        },
+        "header_image": {
+          "description": "URL of the package's header image.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the package.",
+          "type": "string"
+        },
+        "packageid": {
+          "description": "Steam package id.",
+          "type": "integer"
+        },
+        "platforms": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.Platforms"
+            }
+          ],
+          "description": "Operating systems the package supports."
+        },
+        "price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.PackagePrice"
+            }
+          ],
+          "description": "Current price of the package. Omitted when the store shows no price."
+        },
+        "release_date": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.AppRelease"
+            }
+          ],
+          "description": "Release information of the package."
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.PackagePrice": {
+      "properties": {
+        "currency": {
+          "description": "Currency code of the prices, such as `USD`.",
+          "type": "string"
+        },
+        "discount_percent": {
+          "description": "Discount currently applied, as a percentage.",
+          "type": "integer"
+        },
+        "final": {
+          "description": "Price after any discount, in minor currency units such as cents.",
+          "type": "integer"
+        },
+        "individual": {
+          "description": "Price of the apps in the package bought individually, in minor currency units such as cents.",
+          "type": "integer"
+        },
+        "initial": {
+          "description": "Price before any discount, in minor currency units such as cents.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.Platforms": {
+      "properties": {
+        "linux": {
+          "description": "Whether the title supports Linux.",
+          "type": "boolean"
+        },
+        "mac": {
+          "description": "Whether the title supports macOS.",
+          "type": "boolean"
+        },
+        "windows": {
+          "description": "Whether the title supports Windows.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "steam.PlayersResponse": {
+      "properties": {
+        "appid": {
+          "description": "Steam app id the count belongs to.",
+          "type": "string"
+        },
+        "player_count": {
+          "description": "Number of players currently in the app.",
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.Price": {
+      "properties": {
+        "currency": {
+          "description": "Currency code of the prices, such as `USD`.",
+          "type": "string"
+        },
+        "discount_percent": {
+          "description": "Discount currently applied, as a percentage.",
+          "type": "integer"
+        },
+        "final": {
+          "description": "Price after any discount, in minor currency units such as cents.",
+          "type": "integer"
+        },
+        "final_formatted": {
+          "description": "Price after any discount, formatted for display as Steam shows it.",
+          "type": "string"
+        },
+        "initial": {
+          "description": "Price before any discount, in minor currency units such as cents.",
+          "type": "integer"
+        },
+        "initial_formatted": {
+          "description": "Price before any discount, formatted for display as Steam shows it.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.Review": {
+      "properties": {
+        "author": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.ReviewAuthor"
+            }
+          ],
+          "description": "Author of the review."
+        },
+        "comment_count": {
+          "description": "Number of comments on the review.",
+          "type": "integer"
+        },
+        "language": {
+          "description": "Language the review is written in, as a Steam language name such as `english`.",
+          "type": "string"
+        },
+        "received_for_free": {
+          "description": "Whether the author received the game for free.",
+          "type": "boolean"
+        },
+        "recommendation_id": {
+          "description": "Steam id of the review.",
+          "type": "string"
+        },
+        "review": {
+          "description": "Full text of the review.",
+          "type": "string"
+        },
+        "steam_purchase": {
+          "description": "Whether the author bought the game on Steam.",
+          "type": "boolean"
+        },
+        "timestamp_created": {
+          "description": "Time the review was posted, in Unix seconds.",
+          "type": "integer"
+        },
+        "timestamp_updated": {
+          "description": "Time the review was last edited, in Unix seconds.",
+          "type": "integer"
+        },
+        "voted_up": {
+          "description": "Whether the review recommends the game.",
+          "type": "boolean"
+        },
+        "votes_funny": {
+          "description": "Number of votes marking the review as funny.",
+          "type": "integer"
+        },
+        "votes_up": {
+          "description": "Number of votes marking the review as helpful.",
+          "type": "integer"
+        },
+        "weighted_vote_score": {
+          "description": "Helpfulness score Steam gives the review, returned as a string such as `0.5`.",
+          "type": "string"
+        },
+        "written_during_early_access": {
+          "description": "Whether the review was written while the game was in Early Access.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "steam.ReviewAuthor": {
+      "properties": {
+        "last_played": {
+          "description": "Time the author last played the game.",
+          "type": "integer"
+        },
+        "num_games_owned": {
+          "description": "Number of games the author owns on Steam.",
+          "type": "integer"
+        },
+        "num_reviews": {
+          "description": "Number of reviews the author has written on Steam.",
+          "type": "integer"
+        },
+        "playtime_at_review": {
+          "description": "Author's playtime in the game when the review was written, in minutes.",
+          "type": "integer"
+        },
+        "playtime_forever": {
+          "description": "Author's total playtime in the game, in minutes.",
+          "type": "integer"
+        },
+        "playtime_last_two_weeks": {
+          "description": "Author's playtime in the game over the last two weeks, in minutes.",
+          "type": "integer"
+        },
+        "steamid": {
+          "description": "Steam id of the review author.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.ReviewSummary": {
+      "properties": {
+        "num_reviews": {
+          "description": "Number of reviews returned in this response.",
+          "type": "integer"
+        },
+        "review_score": {
+          "description": "Numeric review score Steam gives the app. Set on the first page only.",
+          "type": "integer"
+        },
+        "review_score_desc": {
+          "description": "Review rating label, such as `Very Positive`. Set on the first page only.",
+          "type": "string"
+        },
+        "total_negative": {
+          "description": "Total number of negative reviews. Set on the first page only.",
+          "type": "integer"
+        },
+        "total_positive": {
+          "description": "Total number of positive reviews. Set on the first page only.",
+          "type": "integer"
+        },
+        "total_reviews": {
+          "description": "Total number of reviews. Set on the first page only.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.ReviewsHistogramResponse": {
+      "properties": {
+        "appid": {
+          "description": "Steam app id the histogram belongs to.",
+          "type": "string"
+        },
+        "count_all_reviews": {
+          "description": "Total number of reviews counted for the histogram.",
+          "type": "integer"
+        },
+        "end_date": {
+          "description": "End of the period the histogram covers, in Unix seconds.",
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Steam sent.",
+          "type": "object"
+        },
+        "recent": {
+          "description": "Daily buckets of recommendations for the most recent period.",
+          "items": {
+            "$ref": "#/definitions/steam.HistogramBucket"
+          },
+          "type": "array"
+        },
+        "rollup_type": {
+          "description": "Size of each bucket in `rollups`, such as `week`.",
+          "type": "string"
+        },
+        "rollups": {
+          "description": "Weekly or monthly buckets of recommendations covering the whole period.",
+          "items": {
+            "$ref": "#/definitions/steam.HistogramBucket"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "start_date": {
+          "description": "Start of the period the histogram covers, in Unix seconds.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.ReviewsResponse": {
+      "properties": {
+        "appid": {
+          "description": "Steam app id the reviews belong to.",
+          "type": "string"
+        },
+        "count": {
+          "description": "Number of reviews returned.",
+          "type": "integer"
+        },
+        "cursor": {
+          "description": "Cursor to pass back to fetch the next page of reviews.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nreviews that have nothing extra). It holds each review's developer_response,\ntimestamp_dev_responded, primarily_steam_deck, deck playtime, hidden_in_steam_china and\nsteam_china_location when Steam sends them, plus any field Steam adds later.",
+          "type": "object"
+        },
+        "query_summary": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.ReviewSummary"
+            }
+          ],
+          "description": "Review totals and score for the query."
+        },
+        "reviews": {
+          "description": "Reviews on this page.",
+          "items": {
+            "$ref": "#/definitions/steam.Review"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.SearchItem": {
+      "properties": {
+        "controller_support": {
+          "description": "Level of controller support Steam lists for the item.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Steam id of the result. Use it with the app endpoint when `type` is `app`.",
+          "type": "integer"
+        },
+        "metascore": {
+          "description": "Metacritic score of the item, returned as a string such as `90`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the item on the Steam store.",
+          "type": "string"
+        },
+        "platforms": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.Platforms"
+            }
+          ],
+          "description": "Operating systems the item supports."
+        },
+        "price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.Price"
+            }
+          ],
+          "description": "Current price of the item. Omitted when the store shows no price."
+        },
+        "streamingvideo": {
+          "description": "Whether Steam marks the item as streaming video.",
+          "type": "boolean"
+        },
+        "tiny_image": {
+          "description": "URL of a small image of the item.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Kind of result, such as `app`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.SearchResponse": {
+      "properties": {
+        "count": {
+          "description": "Number of results returned.",
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra), such as the price fields storesearch adds later.",
+          "type": "object"
+        },
+        "items": {
+          "description": "Store items matching the search term.",
+          "items": {
+            "$ref": "#/definitions/steam.SearchItem"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "term": {
+          "description": "Search term that was used.",
+          "type": "string"
+        },
+        "total": {
+          "description": "Total number of matches Steam reports for the term.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.SearchResultRow": {
+      "properties": {
+        "appid": {
+          "description": "Steam app id of the row, when the row is an app.",
+          "type": "string"
+        },
+        "bundleid": {
+          "description": "Steam bundle id of the row, when the row is a bundle.",
+          "type": "string"
+        },
+        "discount_pct": {
+          "description": "Discount shown on the row, as text.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the item on the Steam store.",
+          "type": "string"
+        },
+        "packageid": {
+          "description": "Steam package id of the row, when the row is a package.",
+          "type": "string"
+        },
+        "platforms": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/steam.Platforms"
+            }
+          ],
+          "description": "Operating systems the item supports."
+        },
+        "price": {
+          "description": "Price shown on the row, as text.",
+          "type": "string"
+        },
+        "release_date": {
+          "description": "Release date shown on the row, such as `20 Oct, 2022`.",
+          "type": "string"
+        },
+        "review_summary": {
+          "description": "Review rating label shown on the row, such as `Overwhelmingly Positive`.",
+          "type": "string"
+        },
+        "tag_ids": {
+          "description": "Ids of the item's most-weighted community tags. Resolve their names with the tags list endpoint.",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "url": {
+          "description": "URL of the item's store page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.SearchResultsResponse": {
+      "properties": {
+        "count": {
+          "description": "Number of rows returned.",
+          "type": "integer"
+        },
+        "results": {
+          "description": "Rows of the store search results on this page.",
+          "items": {
+            "$ref": "#/definitions/steam.SearchResultRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "start": {
+          "description": "Offset of the first row returned.",
+          "type": "integer"
+        },
+        "term": {
+          "description": "Search term that was used.",
+          "type": "string"
+        },
+        "total": {
+          "description": "Total number of matches Steam reports for the term.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.SteamSpyResponse": {
+      "properties": {
+        "appid": {
+          "description": "Steam app id.",
+          "type": "integer"
+        },
+        "average_2weeks": {
+          "description": "Average playtime over the last two weeks, in minutes, as SteamSpy estimates it.",
+          "type": "integer"
+        },
+        "average_forever": {
+          "description": "Average total playtime, in minutes, as SteamSpy estimates it.",
+          "type": "integer"
+        },
+        "ccu": {
+          "description": "Concurrent users, as SteamSpy estimates it.",
+          "type": "integer"
+        },
+        "developer": {
+          "description": "Name of the developer, as SteamSpy lists it.",
+          "type": "string"
+        },
+        "discount": {
+          "description": "Current discount, as SteamSpy reports it.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Steam sent.",
+          "type": "object"
+        },
+        "genre": {
+          "description": "Genres of the app, as a comma-separated list such as `Action, Free to Play, Strategy`.",
+          "type": "string"
+        },
+        "initialprice": {
+          "description": "Price before any discount, as SteamSpy reports it.",
+          "type": "string"
+        },
+        "languages": {
+          "description": "Languages the app supports, as SteamSpy lists them.",
+          "type": "string"
+        },
+        "median_2weeks": {
+          "description": "Median playtime over the last two weeks, in minutes, as SteamSpy estimates it.",
+          "type": "integer"
+        },
+        "median_forever": {
+          "description": "Median total playtime, in minutes, as SteamSpy estimates it.",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name of the app, as SteamSpy lists it.",
+          "type": "string"
+        },
+        "negative": {
+          "description": "Number of negative reviews, as SteamSpy counts them.",
+          "type": "integer"
+        },
+        "owners": {
+          "description": "Estimated range of owners, such as `100,000,000 .. 200,000,000`.",
+          "type": "string"
+        },
+        "positive": {
+          "description": "Number of positive reviews, as SteamSpy counts them.",
+          "type": "integer"
+        },
+        "price": {
+          "description": "Current price, as SteamSpy reports it.",
+          "type": "string"
+        },
+        "publisher": {
+          "description": "Name of the publisher, as SteamSpy lists it.",
+          "type": "string"
+        },
+        "source": {
+          "description": "Name of the data source, always `steamspy`.",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Map of tag name to the number of votes the tag received.",
+          "type": "object"
+        },
+        "userscore": {
+          "description": "User score of the app, as SteamSpy reports it.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.TagEntry": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "tagid": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.TagsListResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Steam sent.",
+          "type": "object"
+        },
+        "language": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/steam.TagEntry"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "steam.TopReleasePage": {
+      "properties": {
+        "appids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "start_of_month_unix": {
+          "type": "integer"
+        },
+        "url_path": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.TopReleasesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Steam sent.",
+          "type": "object"
+        },
+        "pages": {
+          "items": {
+            "$ref": "#/definitions/steam.TopReleasePage"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.TopSellerRank": {
+      "properties": {
+        "appid": {
+          "type": "integer"
+        },
+        "item": {
+          "$ref": "#/definitions/steam.CategoryItem"
+        },
+        "rank": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.TopSellersResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "country_code": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Steam sent.",
+          "type": "object"
+        },
+        "ranks": {
+          "items": {
+            "$ref": "#/definitions/steam.TopSellerRank"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "start_date_unix": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.WeightedTag": {
+      "properties": {
+        "tagid": {
+          "type": "integer"
+        },
+        "weight": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "steam.achievementsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.AchievementsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.appResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.AppDetails"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.categoryBrowseResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.CategoryBrowseResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.chartResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.ChartResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.communityRecommendationsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.CommunityRecommendationsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.featuredCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.FeaturedCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.featuredResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.FeaturedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.guideAuthorDiscoveryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.GuideAuthorDiscoveryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.guideAuthorResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.GuideAuthorListResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.guideCommentsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.GuideCommentsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.guideDetailResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.GuideDetail"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.guideDiscoveryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.GuideDiscoveryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.guideFeaturedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.GuideFeaturedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.guidesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.GuideListResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.histogramResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.ReviewsHistogramResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.itemsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.ItemsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.newsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.NewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.packageResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.PackageDetails"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.playersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.PlayersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.ReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.searchResultsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.SearchResultsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.steamspyResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.SteamSpyResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.tagsListResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.TagsListResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.topReleasesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.TopReleasesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "steam.topSellersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/steam.TopSellersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/steam/achievements": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the global unlock percentage for each of an app's achievements, sorted most-unlocked first. Apps without global achievement stats return an empty list.",
+        "operationId": "steam-achievements",
+        "parameters": [
+          {
+            "description": "Numeric Steam app id",
+            "in": "query",
+            "name": "appid",
+            "required": true,
+            "type": "string",
+            "x-example": "440"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.achievementsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get global achievement completion percentages for a Steam app",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/app": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns store metadata for a single Steam app (title, type, price, developers/publishers, platforms, genres, categories, release date, metacritic, recommendation and achievement counts). cc selects the store region (and price currency) and l the text language. filters is a comma-separated subset of allowed fields to shrink the payload.",
+        "operationId": "steam-app",
+        "parameters": [
+          {
+            "description": "Numeric Steam app id",
+            "in": "query",
+            "name": "appid",
+            "required": true,
+            "type": "string",
+            "x-example": "570"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated fields: basic, price_overview, developers, publishers, categories, genres, release_date, platforms, metacritic, achievements, screenshots, movies, recommendations, controller_support, dlc, short_description, supported_languages, packages, package_groups, ratings, content_descriptors, background",
+            "in": "query",
+            "name": "filters",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.appResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Steam store details for an app",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/category/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a catalog slice for a community tag / category, carrying each item's WEIGHTED community tags, review-score breakdown, developer/publisher credits, release date, platforms and price. The slug is a numeric tag id or a tag name (case- and separator-insensitive, e.g. rogue_like); resolve ids via /steam/tags/list. Ordering is Steam's default relevance — for sorted or os/price-faceted browse use /steam/tags.",
+        "operationId": "steam-category",
+        "parameters": [
+          {
+            "description": "Community tag id (numeric) or tag name slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "rogue_like"
+          },
+          {
+            "default": false,
+            "description": "Only free titles",
+            "in": "query",
+            "name": "free",
+            "type": "boolean"
+          },
+          {
+            "default": false,
+            "description": "Only already-released titles",
+            "in": "query",
+            "name": "released_only",
+            "type": "boolean"
+          },
+          {
+            "default": false,
+            "description": "Only unreleased / coming-soon titles",
+            "in": "query",
+            "name": "coming_soon_only",
+            "type": "boolean"
+          },
+          {
+            "default": 0,
+            "description": "Result offset for pagination",
+            "in": "query",
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Results per page (max 100)",
+            "in": "query",
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "english",
+            "description": "Steam store language name",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.categoryBrowseResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse a store category (tag) with weighted community tags",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/charts/concurrent": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the live leaderboard of games ranked by current concurrent players (rank, appid, current concurrent, peak). By default each row is enriched with the game name and review summary; pass enrich=false for raw ranked app ids.",
+        "operationId": "steam-charts-concurrent",
+        "parameters": [
+          {
+            "default": true,
+            "description": "Attach game name and review summary to each rank",
+            "in": "query",
+            "name": "enrich",
+            "type": "boolean"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO) for name enrichment",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "english",
+            "description": "Steam store language name for name enrichment",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.chartResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Steam's live games-by-concurrent-players leaderboard",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/charts/most-played": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Steam's weekly most-played chart: the top games ranked by peak concurrent players over the last week (rank, appid, previous-week rank, peak players). By default each row is enriched with the game name and review summary; pass enrich=false for the raw ranked app ids only.",
+        "operationId": "steam-charts-most-played",
+        "parameters": [
+          {
+            "default": true,
+            "description": "Attach game name and review summary to each rank",
+            "in": "query",
+            "name": "enrich",
+            "type": "boolean"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO) for name enrichment",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "english",
+            "description": "Steam store language name for name enrichment",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.chartResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Steam's weekly most-played games chart",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/charts/top-releases": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Steam's monthly top-releases index: one page per month, each listing that month's top-released app ids (with the month label and start date). The app-id lists are large and not name-enriched; resolve names via /steam/items.",
+        "operationId": "steam-charts-top-releases",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.topReleasesResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Steam's monthly best-new-releases index",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/community-recommendations": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a batch of recent, quality user reviews recommended across the whole store (author, playtime, helpful votes, and the recommended app). Filter by review kind/sort, reviewer playtime window, review language, and store region. The endpoint serves a fixed batch and does not support tag filtering or deep pagination.",
+        "operationId": "steam-community-recommendations",
+        "parameters": [
+          {
+            "default": "helpful",
+            "description": "Review kind / sort",
+            "enum": [
+              "helpful",
+              "recent",
+              "funny"
+            ],
+            "in": "query",
+            "name": "review_filter",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Minimum reviewer playtime in hours (0 = no minimum)",
+            "in": "query",
+            "name": "playtime_min",
+            "type": "integer"
+          },
+          {
+            "default": 0,
+            "description": "Maximum reviewer playtime in hours (0 = no maximum)",
+            "in": "query",
+            "name": "playtime_max",
+            "type": "integer"
+          },
+          {
+            "default": "my_languages",
+            "description": "Review language: 'my_languages' or a Steam language name",
+            "in": "query",
+            "name": "review_language",
+            "type": "string"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.communityRecommendationsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the store's community-recommended reviews feed",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/featured": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the storefront's featured capsules for a region (per-platform featured lists plus large spotlight capsules), including discount and price fields.",
+        "operationId": "steam-featured",
+        "parameters": [
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.featuredResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Steam store featured capsules",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/featured-categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the storefront merchandising buckets for a region: specials, top_sellers, new_releases, and coming_soon, each with its item list.",
+        "operationId": "steam-featured-categories",
+        "parameters": [
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.featuredCategoriesResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Steam top sellers, new releases, specials and coming soon",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/guides": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Browses or searches one app's public Steam Guides page. An optional term is sent to Steam's searchText filter; sort, language, category, tag, page size, and pagination follow the public page.",
+        "operationId": "steam-guides",
+        "parameters": [
+          {
+            "description": "Numeric Steam app id",
+            "in": "query",
+            "name": "appid",
+            "required": true,
+            "type": "string",
+            "x-example": "440"
+          },
+          {
+            "description": "Optional search text passed to Steam's searchText filter",
+            "in": "query",
+            "name": "term",
+            "type": "string",
+            "x-example": "\"rocket jumping\""
+          },
+          {
+            "default": "trend",
+            "description": "Steam browse sort",
+            "enum": [
+              "home",
+              "trend",
+              "toprated",
+              "mostrecent"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Steam Guides language value",
+            "enum": [
+              "Bulgarian",
+              "schinese",
+              "tchinese",
+              "Czech",
+              "Danish",
+              "Dutch",
+              "English",
+              "Finnish",
+              "French",
+              "German",
+              "Greek",
+              "Hungarian",
+              "Italian",
+              "Japanese",
+              "Korean",
+              "Norwegian",
+              "Polish",
+              "Portuguese",
+              "brazilian",
+              "Romanian",
+              "Russian",
+              "Spanish",
+              "Swedish",
+              "Thai",
+              "Turkish",
+              "Ukrainian",
+              "latam",
+              "vietnamese"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "Steam Community interface locale; does not filter guide language",
+            "enum": [
+              "schinese",
+              "tchinese",
+              "japanese",
+              "koreana",
+              "thai",
+              "indonesian",
+              "malay",
+              "bulgarian",
+              "czech",
+              "danish",
+              "german",
+              "spanish",
+              "latam",
+              "greek",
+              "french",
+              "italian",
+              "hungarian",
+              "dutch",
+              "norwegian",
+              "polish",
+              "portuguese",
+              "brazilian",
+              "romanian",
+              "russian",
+              "finnish",
+              "swedish",
+              "turkish",
+              "vietnamese",
+              "ukrainian"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Steam Guides category labels; repeat to select multiple",
+            "in": "query",
+            "items": {
+              "enum": [
+                "Achievements",
+                "Characters",
+                "Classes",
+                "Co-op",
+                "Crafting",
+                "Game Modes",
+                "Gameplay Basics",
+                "Loot",
+                "Maps or Levels",
+                "Modding or Configuration",
+                "Multiplayer",
+                "Secrets",
+                "Story or Lore",
+                "Trading",
+                "Walkthroughs",
+                "Weapons",
+                "Workshop"
+              ],
+              "type": "string"
+            },
+            "name": "category",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "App-specific guide tags or topics; repeat to select multiple, values discovered from /steam/guides/discovery",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "tag",
+            "type": "array"
+          },
+          {
+            "default": 1,
+            "description": "Upstream page number",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Steam page-size option; the home sort may ignore it",
+            "enum": [
+              9,
+              18,
+              30
+            ],
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.guidesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse public Steam Community Guides",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/guides/authors/{profile}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the public Guides tab for a numeric SteamID or vanity profile. view=items lists guides published by the profile; view=favorited lists public guides it favorited. Discovery provides the profile's public game filters.",
+        "operationId": "steam-guides-author",
+        "parameters": [
+          {
+            "description": "Numeric SteamID or vanity profile name",
+            "in": "path",
+            "name": "profile",
+            "required": true,
+            "type": "string",
+            "x-example": "ISovenok"
+          },
+          {
+            "default": "items",
+            "description": "Profile guide list",
+            "enum": [
+              "items",
+              "favorited"
+            ],
+            "in": "query",
+            "name": "view",
+            "type": "string"
+          },
+          {
+            "description": "Game app id from /steam/guides/authors/{profile}/discovery; 0 selects all games",
+            "in": "query",
+            "name": "appid",
+            "type": "string",
+            "x-example": "440"
+          },
+          {
+            "description": "Steam Community interface locale; does not filter guides",
+            "enum": [
+              "schinese",
+              "tchinese",
+              "japanese",
+              "koreana",
+              "thai",
+              "indonesian",
+              "malay",
+              "bulgarian",
+              "czech",
+              "danish",
+              "german",
+              "spanish",
+              "latam",
+              "greek",
+              "french",
+              "italian",
+              "hungarian",
+              "dutch",
+              "norwegian",
+              "polish",
+              "portuguese",
+              "brazilian",
+              "romanian",
+              "russian",
+              "finnish",
+              "swedish",
+              "turkish",
+              "vietnamese",
+              "ukrainian"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "Upstream page number",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Steam page-size choice",
+            "enum": [
+              9,
+              18,
+              30
+            ],
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.guideAuthorResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse public guides on a Steam profile",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/guides/authors/{profile}/discovery": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the public Items/Favorited views, app IDs and game names, Steam Community interface locale choices, and page-size values displayed on one Steam profile's Guides tab.",
+        "operationId": "steam-guides-author-discovery",
+        "parameters": [
+          {
+            "description": "Numeric SteamID or vanity profile name",
+            "in": "path",
+            "name": "profile",
+            "required": true,
+            "type": "string",
+            "x-example": "ISovenok"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.guideAuthorDiscoveryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover profile Guides views and game filters",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/guides/discovery": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the live per-app Guides categories, languages, app-specific tags, and browse sorts from the Steam Guides filter form.",
+        "operationId": "steam-guides-discovery",
+        "parameters": [
+          {
+            "description": "Numeric Steam app id",
+            "in": "query",
+            "name": "appid",
+            "required": true,
+            "type": "string",
+            "x-example": "440"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.guideDiscoveryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Steam Community Guides filters",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/guides/featured": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Steam's curated example guides and the total guide count displayed on the global Guides landing page.",
+        "operationId": "steam-guides-featured",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.guideFeaturedResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List featured Steam Community Guides",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/guides/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a public web guide's title, author, rendered description, sections, tags, and page metadata from its Steam Community page.",
+        "operationId": "steam-guide",
+        "parameters": [
+          {
+            "description": "Numeric Steam published guide id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "3852935363"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.guideDetailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public Steam Community Guide",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/guides/{id}/comments": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one read-only page of public comments for a guide. Steam's public comment route requires both the guide owner SteamID and published guide id; the guide detail response supplies the owner_id.",
+        "operationId": "steam-guide-comments",
+        "parameters": [
+          {
+            "description": "Numeric Steam published guide id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "3852935363"
+          },
+          {
+            "description": "Numeric SteamID of the guide owner",
+            "in": "query",
+            "name": "owner_id",
+            "required": true,
+            "type": "string",
+            "x-example": "76561198725390012"
+          },
+          {
+            "default": 0,
+            "description": "Comment offset",
+            "in": "query",
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "default": 10,
+            "description": "Comments per page (maximum 100)",
+            "in": "query",
+            "name": "count",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.guideCommentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List public comments on a Steam Community Guide",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/items": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Resolves up to 100 Steam app ids in one call to store items, each carrying its WEIGHTED community tags, review-score breakdown, developer/publisher credits, release date, platforms and price. The batch enrichment primitive for the community-tag taxonomy.",
+        "operationId": "steam-items",
+        "parameters": [
+          {
+            "description": "Comma-separated numeric app ids (max 100)",
+            "in": "query",
+            "name": "appids",
+            "required": true,
+            "type": "string",
+            "x-example": "570,730,1623730"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "english",
+            "description": "Steam store language name",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          },
+          {
+            "description": "Optional comma-separated blocks to add to each item, returned in its extras: assets, screenshots, trailers, ratings, full_description, supported_languages, links, included_items, assets_without_overrides, or all (default none)",
+            "in": "query",
+            "name": "include",
+            "type": "string",
+            "x-example": "screenshots,trailers"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.itemsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Resolve a batch of app ids to store items with weighted tags",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/news": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns recent news and announcement posts for a Steam app by numeric `appid` (for example `570`). `count` sets the number of posts (default 10, max 50) and `maxlength` caps each post body in characters (default 300, `-1` for the full body). Each post has `gid`, title, URL, author, contents, feed label and name, `date`, `is_external_url` and `tags`.",
+        "operationId": "steam-news",
+        "parameters": [
+          {
+            "description": "Numeric Steam app id",
+            "in": "query",
+            "name": "appid",
+            "required": true,
+            "type": "string",
+            "x-example": "570"
+          },
+          {
+            "default": 10,
+            "description": "Number of posts (max 50)",
+            "in": "query",
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "default": 300,
+            "description": "Max characters of each post body; default 300, set -1 for full content",
+            "in": "query",
+            "name": "maxlength",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.newsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get recent news posts for a Steam app",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/package": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns details for a Steam package (a purchasable bundle): name, the apps it contains, price, platforms, and release date. cc selects the store region and price currency.",
+        "operationId": "steam-package",
+        "parameters": [
+          {
+            "description": "Numeric Steam package id",
+            "in": "query",
+            "name": "packageid",
+            "required": true,
+            "type": "string",
+            "x-example": "68179"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.packageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Steam store details for a package",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/players": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the current number of concurrent players for a Steam app, given its numeric `appid` such as `570`. The response has `appid`, `player_count` and a `source_url`. An app with no player-count data returns 404.",
+        "operationId": "steam-players",
+        "parameters": [
+          {
+            "description": "Numeric Steam app id",
+            "in": "query",
+            "name": "appid",
+            "required": true,
+            "type": "string",
+            "x-example": "570"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.playersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the current concurrent-player count for a Steam app",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of user reviews for an app with cursor pagination and an aggregate query_summary (score, positive/negative totals). Aggregate totals populate only on the first page (cursor=*). Pass the returned cursor back to page.",
+        "operationId": "steam-reviews",
+        "parameters": [
+          {
+            "description": "Numeric Steam app id",
+            "in": "query",
+            "name": "appid",
+            "required": true,
+            "type": "string",
+            "x-example": "570"
+          },
+          {
+            "default": "recent",
+            "description": "Sort order",
+            "enum": [
+              "recent",
+              "updated",
+              "all"
+            ],
+            "in": "query",
+            "name": "filter",
+            "type": "string"
+          },
+          {
+            "default": "english",
+            "description": "Steam language name or 'all'",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "default": "all",
+            "description": "Review sentiment filter",
+            "enum": [
+              "all",
+              "positive",
+              "negative"
+            ],
+            "in": "query",
+            "name": "review_type",
+            "type": "string"
+          },
+          {
+            "default": "all",
+            "description": "Purchase source filter",
+            "enum": [
+              "all",
+              "steam",
+              "non_steam_purchase"
+            ],
+            "in": "query",
+            "name": "purchase_type",
+            "type": "string"
+          },
+          {
+            "default": 365,
+            "description": "Look-back window in days (filter=all only, max 365)",
+            "in": "query",
+            "name": "day_range",
+            "type": "integer"
+          },
+          {
+            "default": 20,
+            "description": "Reviews per page (max 100)",
+            "in": "query",
+            "name": "num_per_page",
+            "type": "integer"
+          },
+          {
+            "default": "*",
+            "description": "Pagination cursor from the previous page",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List reviews for a Steam app",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/reviews/histogram": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the positive/negative recommendation counts over time (the store review graph): weekly/monthly rollups plus recent daily buckets.",
+        "operationId": "steam-reviews-histogram",
+        "parameters": [
+          {
+            "description": "Numeric Steam app id",
+            "in": "query",
+            "name": "appid",
+            "required": true,
+            "type": "string",
+            "x-example": "570"
+          },
+          {
+            "default": "english",
+            "description": "Steam language name or 'all'",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.histogramResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the review up/down histogram for a Steam app",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Resolves a search term to Steam apps via the store typeahead (title, appid, price, platforms, metascore). Best for title -> appid lookup; returns roughly ten results. For faceted, paginated search use /steam/search/results.",
+        "operationId": "steam-search",
+        "parameters": [
+          {
+            "description": "Search term",
+            "in": "query",
+            "name": "term",
+            "required": true,
+            "type": "string",
+            "x-example": "portal"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Steam store by title",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/search/results": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Runs the Steam store search with pagination and sorting and returns the result rows (appid, title, release date, review summary, price, platforms). Supports start/count paging and sort_by.",
+        "operationId": "steam-search-results",
+        "parameters": [
+          {
+            "description": "Search term",
+            "in": "query",
+            "name": "term",
+            "required": true,
+            "type": "string",
+            "x-example": "roguelike"
+          },
+          {
+            "default": 0,
+            "description": "Result offset for pagination",
+            "in": "query",
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Results per page (max 100)",
+            "in": "query",
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "default": "Relevance",
+            "description": "Sort order",
+            "enum": [
+              "Relevance",
+              "Released_DESC",
+              "Name_ASC",
+              "Price_ASC",
+              "Price_DESC",
+              "Reviews_DESC"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.searchResultsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Faceted, paginated Steam store search",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/steamspy": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns third-party ownership, concurrent-user, playtime, and review estimates for an app from SteamSpy. These are SteamSpy estimates, not official Steam figures.",
+        "operationId": "steam-steamspy",
+        "parameters": [
+          {
+            "description": "Numeric Steam app id",
+            "in": "query",
+            "name": "appid",
+            "required": true,
+            "type": "string",
+            "x-example": "570"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.steamspyResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get SteamSpy third-party ownership and playtime estimates",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/tags": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Browses the store by the community-tag taxonomy (Roguelike, Metroidvania, Cozy...) and the store filter facets, with no free-text term. Filter by one or more tag ids, a store category id, platform (os), a maximum price, specials-only, and hide-free-to-play; sort and page the browse-rank rows. Each row includes its community tag ids (resolve names via /steam/tags/list). Pagination runs the full result set (total is the real, fully-pageable match count); paging past total returns an empty page.",
+        "operationId": "steam-tags",
+        "parameters": [
+          {
+            "description": "Comma-separated numeric community tag ids (all must match); resolve ids via /steam/tags/list",
+            "in": "query",
+            "name": "tags",
+            "type": "string",
+            "x-example": "492,4136"
+          },
+          {
+            "description": "Comma-separated numeric community tag ids to EXCLUDE",
+            "in": "query",
+            "name": "untags",
+            "type": "string",
+            "x-example": "4136"
+          },
+          {
+            "description": "Numeric Steam store category id (e.g. 998 games, 21 dlc)",
+            "in": "query",
+            "name": "category1",
+            "type": "string",
+            "x-example": "998"
+          },
+          {
+            "description": "Additional numeric store category id (feature)",
+            "in": "query",
+            "name": "category2",
+            "type": "string",
+            "x-example": "29"
+          },
+          {
+            "description": "Additional numeric store category id (feature)",
+            "in": "query",
+            "name": "category3",
+            "type": "string",
+            "x-example": "3"
+          },
+          {
+            "description": "Comma-separated platform filter subset of: win, mac, linux",
+            "in": "query",
+            "name": "os",
+            "type": "string",
+            "x-example": "win,linux"
+          },
+          {
+            "description": "Maximum price as whole cents in the cc currency, or the literal 'free'",
+            "in": "query",
+            "name": "maxprice",
+            "type": "string",
+            "x-example": "2000"
+          },
+          {
+            "default": false,
+            "description": "Only discounted titles",
+            "in": "query",
+            "name": "specials",
+            "type": "boolean"
+          },
+          {
+            "default": false,
+            "description": "Hide free-to-play titles",
+            "in": "query",
+            "name": "hidef2p",
+            "type": "boolean"
+          },
+          {
+            "description": "Steam Deck compatibility filter: 1 unsupported, 2 playable, 3 verified",
+            "enum": [
+              "1",
+              "2",
+              "3"
+            ],
+            "in": "query",
+            "name": "deck_compatibility",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated VR-support filter ids (e.g. 401 seated, 402 standing, 403 roomscale)",
+            "in": "query",
+            "name": "vrsupport",
+            "type": "string",
+            "x-example": "401"
+          },
+          {
+            "description": "Curated preset applied within the other facets",
+            "enum": [
+              "globaltopsellers",
+              "topsellers",
+              "popularnew",
+              "comingsoon"
+            ],
+            "in": "query",
+            "name": "filter",
+            "type": "string"
+          },
+          {
+            "description": "Only titles supporting this Steam language name",
+            "in": "query",
+            "name": "supportedlang",
+            "type": "string",
+            "x-example": "english"
+          },
+          {
+            "default": "Relevance",
+            "description": "Sort order",
+            "enum": [
+              "Relevance",
+              "Released_DESC",
+              "Name_ASC",
+              "Price_ASC",
+              "Price_DESC",
+              "Reviews_DESC"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Result offset for pagination",
+            "in": "query",
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Results per page (max 100)",
+            "in": "query",
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.searchResultsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse the Steam store by community tag and store facets",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/tags/list": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Steam's popular community tags (numeric id + localized name) so callers can map a tag name to the id that /steam/tags and /steam/category expect.",
+        "operationId": "steam-tags-list",
+        "parameters": [
+          {
+            "default": "english",
+            "description": "Steam store language name for the tag labels",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.tagsListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Steam community tag ids and names",
+        "tags": [
+          "steam"
+        ]
+      }
+    },
+    "/steam/top-sellers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the store's weekly top-sellers chart for a country, each rank carrying the full store item (name, price, weighted community tags, review summary, platforms). cc selects the country whose sales ranking and currency are returned.",
+        "operationId": "steam-top-sellers",
+        "parameters": [
+          {
+            "default": "us",
+            "description": "Country code (ISO) whose weekly sales ranking is returned",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "english",
+            "description": "Steam store language name",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based rank offset of the page (Steam page_start); the next_page_start value in extras is the following page",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 0,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "description": "Page size, 1-100 (Steam page_count); omit for Steam's default page of 20 ranks",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "description": "Unix seconds inside the weekly chart you want; Steam snaps it to that chart week and returns the latest week for a future value",
+            "in": "query",
+            "name": "start_date",
+            "type": "integer",
+            "x-example": 1794268800
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/steam.topSellersResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Steam's weekly top-sellers chart for a country",
+        "tags": [
+          "steam"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "steam"
+    }
+  ]
+}

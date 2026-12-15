@@ -1,0 +1,46 @@
+{
+  "name": "crawlora/steam",
+  "description": "PHP client for Crawlora's hosted Steam API. Access store catalogue, app details, reviews, charts, community guides, and achievements.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "steam",
+    "steam-api",
+    "steam-scraper",
+    "steam-data",
+    "steam-store-catalogue",
+    "steam-app-details",
+    "steam-reviews",
+    "steam-charts",
+    "steam-community-guides",
+    "steam-achievements"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Steam\\": "src/Crawlora/Steam/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Steam\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=steam-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-steam",
+    "docs": "https://github.com/Crawlora-org/crawlora-steam/blob/main/php/README.md"
+  }
+}

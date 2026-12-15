@@ -1,0 +1,2215 @@
+{
+  "platform": "steam",
+  "operationCount": 28,
+  "operationIds": [
+    "steam-achievements",
+    "steam-app",
+    "steam-category",
+    "steam-charts-concurrent",
+    "steam-charts-most-played",
+    "steam-charts-top-releases",
+    "steam-community-recommendations",
+    "steam-featured",
+    "steam-featured-categories",
+    "steam-guide",
+    "steam-guide-comments",
+    "steam-guides",
+    "steam-guides-author",
+    "steam-guides-author-discovery",
+    "steam-guides-discovery",
+    "steam-guides-featured",
+    "steam-items",
+    "steam-news",
+    "steam-package",
+    "steam-players",
+    "steam-reviews",
+    "steam-reviews-histogram",
+    "steam-search",
+    "steam-search-results",
+    "steam-steamspy",
+    "steam-tags",
+    "steam-tags-list",
+    "steam-top-sellers"
+  ],
+  "methods": {
+    "achievements": "steam-achievements",
+    "app": "steam-app",
+    "category": "steam-category",
+    "charts_concurrent": "steam-charts-concurrent",
+    "charts_most_played": "steam-charts-most-played",
+    "charts_top_releases": "steam-charts-top-releases",
+    "community_recommendations": "steam-community-recommendations",
+    "featured": "steam-featured",
+    "featured_categories": "steam-featured-categories",
+    "guides": "steam-guides",
+    "guides_author": "steam-guides-author",
+    "guides_author_discovery": "steam-guides-author-discovery",
+    "guides_discovery": "steam-guides-discovery",
+    "guides_featured": "steam-guides-featured",
+    "guide": "steam-guide",
+    "guide_comments": "steam-guide-comments",
+    "items": "steam-items",
+    "news": "steam-news",
+    "package": "steam-package",
+    "players": "steam-players",
+    "reviews": "steam-reviews",
+    "reviews_histogram": "steam-reviews-histogram",
+    "search": "steam-search",
+    "search_results": "steam-search-results",
+    "steamspy": "steam-steamspy",
+    "tags": "steam-tags",
+    "tags_list": "steam-tags-list",
+    "top_sellers": "steam-top-sellers"
+  },
+  "operations": {
+    "steam-achievements": {
+      "id": "steam-achievements",
+      "method": "GET",
+      "path": "/steam/achievements",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "appid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam app id",
+          "in": "query",
+          "name": "appid",
+          "required": true,
+          "type": "string",
+          "x-example": "440"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-app": {
+      "id": "steam-app",
+      "method": "GET",
+      "path": "/steam/app",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "appid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filters",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam app id",
+          "in": "query",
+          "name": "appid",
+          "required": true,
+          "type": "string",
+          "x-example": "570"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated fields: basic, price_overview, developers, publishers, categories, genres, release_date, platforms, metacritic, achievements, screenshots, movies, recommendations, controller_support, dlc, short_description, supported_languages, packages, package_groups, ratings, content_descriptors, background",
+          "in": "query",
+          "name": "filters",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-category": {
+      "id": "steam-category",
+      "method": "GET",
+      "path": "/steam/category/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "free",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "released_only",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "coming_soon_only",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Community tag id (numeric) or tag name slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "rogue_like"
+        },
+        {
+          "default": false,
+          "description": "Only free titles",
+          "in": "query",
+          "name": "free",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "description": "Only already-released titles",
+          "in": "query",
+          "name": "released_only",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "description": "Only unreleased / coming-soon titles",
+          "in": "query",
+          "name": "coming_soon_only",
+          "type": "boolean"
+        },
+        {
+          "default": 0,
+          "description": "Result offset for pagination",
+          "in": "query",
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "default": 25,
+          "description": "Results per page (max 100)",
+          "in": "query",
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "english",
+          "description": "Steam store language name",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-charts-concurrent": {
+      "id": "steam-charts-concurrent",
+      "method": "GET",
+      "path": "/steam/charts/concurrent",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "enrich",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": true,
+          "description": "Attach game name and review summary to each rank",
+          "in": "query",
+          "name": "enrich",
+          "type": "boolean"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO) for name enrichment",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "english",
+          "description": "Steam store language name for name enrichment",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-charts-most-played": {
+      "id": "steam-charts-most-played",
+      "method": "GET",
+      "path": "/steam/charts/most-played",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "enrich",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": true,
+          "description": "Attach game name and review summary to each rank",
+          "in": "query",
+          "name": "enrich",
+          "type": "boolean"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO) for name enrichment",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "english",
+          "description": "Steam store language name for name enrichment",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-charts-top-releases": {
+      "id": "steam-charts-top-releases",
+      "method": "GET",
+      "path": "/steam/charts/top-releases",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-community-recommendations": {
+      "id": "steam-community-recommendations",
+      "method": "GET",
+      "path": "/steam/community-recommendations",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "review_filter",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "helpful",
+            "recent",
+            "funny"
+          ]
+        },
+        {
+          "name": "playtime_min",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "playtime_max",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "review_language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "helpful",
+          "description": "Review kind / sort",
+          "enum": [
+            "helpful",
+            "recent",
+            "funny"
+          ],
+          "in": "query",
+          "name": "review_filter",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Minimum reviewer playtime in hours (0 = no minimum)",
+          "in": "query",
+          "name": "playtime_min",
+          "type": "integer"
+        },
+        {
+          "default": 0,
+          "description": "Maximum reviewer playtime in hours (0 = no maximum)",
+          "in": "query",
+          "name": "playtime_max",
+          "type": "integer"
+        },
+        {
+          "default": "my_languages",
+          "description": "Review language: 'my_languages' or a Steam language name",
+          "in": "query",
+          "name": "review_language",
+          "type": "string"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-featured": {
+      "id": "steam-featured",
+      "method": "GET",
+      "path": "/steam/featured",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-featured-categories": {
+      "id": "steam-featured-categories",
+      "method": "GET",
+      "path": "/steam/featured-categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-guides": {
+      "id": "steam-guides",
+      "method": "GET",
+      "path": "/steam/guides",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "appid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "term",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "home",
+            "trend",
+            "toprated",
+            "mostrecent"
+          ]
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Bulgarian",
+            "schinese",
+            "tchinese",
+            "Czech",
+            "Danish",
+            "Dutch",
+            "English",
+            "Finnish",
+            "French",
+            "German",
+            "Greek",
+            "Hungarian",
+            "Italian",
+            "Japanese",
+            "Korean",
+            "Norwegian",
+            "Polish",
+            "Portuguese",
+            "brazilian",
+            "Romanian",
+            "Russian",
+            "Spanish",
+            "Swedish",
+            "Thai",
+            "Turkish",
+            "Ukrainian",
+            "latam",
+            "vietnamese"
+          ]
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "schinese",
+            "tchinese",
+            "japanese",
+            "koreana",
+            "thai",
+            "indonesian",
+            "malay",
+            "bulgarian",
+            "czech",
+            "danish",
+            "german",
+            "spanish",
+            "latam",
+            "greek",
+            "french",
+            "italian",
+            "hungarian",
+            "dutch",
+            "norwegian",
+            "polish",
+            "portuguese",
+            "brazilian",
+            "romanian",
+            "russian",
+            "finnish",
+            "swedish",
+            "turkish",
+            "vietnamese",
+            "ukrainian"
+          ]
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "Achievements",
+            "Characters",
+            "Classes",
+            "Co-op",
+            "Crafting",
+            "Game Modes",
+            "Gameplay Basics",
+            "Loot",
+            "Maps or Levels",
+            "Modding or Configuration",
+            "Multiplayer",
+            "Secrets",
+            "Story or Lore",
+            "Trading",
+            "Walkthroughs",
+            "Weapons",
+            "Workshop"
+          ]
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "9",
+            "18",
+            "30"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam app id",
+          "in": "query",
+          "name": "appid",
+          "required": true,
+          "type": "string",
+          "x-example": "440"
+        },
+        {
+          "description": "Optional search text passed to Steam's searchText filter",
+          "in": "query",
+          "name": "term",
+          "type": "string",
+          "x-example": "\"rocket jumping\""
+        },
+        {
+          "default": "trend",
+          "description": "Steam browse sort",
+          "enum": [
+            "home",
+            "trend",
+            "toprated",
+            "mostrecent"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Steam Guides language value",
+          "enum": [
+            "Bulgarian",
+            "schinese",
+            "tchinese",
+            "Czech",
+            "Danish",
+            "Dutch",
+            "English",
+            "Finnish",
+            "French",
+            "German",
+            "Greek",
+            "Hungarian",
+            "Italian",
+            "Japanese",
+            "Korean",
+            "Norwegian",
+            "Polish",
+            "Portuguese",
+            "brazilian",
+            "Romanian",
+            "Russian",
+            "Spanish",
+            "Swedish",
+            "Thai",
+            "Turkish",
+            "Ukrainian",
+            "latam",
+            "vietnamese"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "description": "Steam Community interface locale; does not filter guide language",
+          "enum": [
+            "schinese",
+            "tchinese",
+            "japanese",
+            "koreana",
+            "thai",
+            "indonesian",
+            "malay",
+            "bulgarian",
+            "czech",
+            "danish",
+            "german",
+            "spanish",
+            "latam",
+            "greek",
+            "french",
+            "italian",
+            "hungarian",
+            "dutch",
+            "norwegian",
+            "polish",
+            "portuguese",
+            "brazilian",
+            "romanian",
+            "russian",
+            "finnish",
+            "swedish",
+            "turkish",
+            "vietnamese",
+            "ukrainian"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Steam Guides category labels; repeat to select multiple",
+          "in": "query",
+          "items": {
+            "enum": [
+              "Achievements",
+              "Characters",
+              "Classes",
+              "Co-op",
+              "Crafting",
+              "Game Modes",
+              "Gameplay Basics",
+              "Loot",
+              "Maps or Levels",
+              "Modding or Configuration",
+              "Multiplayer",
+              "Secrets",
+              "Story or Lore",
+              "Trading",
+              "Walkthroughs",
+              "Weapons",
+              "Workshop"
+            ],
+            "type": "string"
+          },
+          "name": "category",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "App-specific guide tags or topics; repeat to select multiple, values discovered from /steam/guides/discovery",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "tag",
+          "type": "array"
+        },
+        {
+          "default": 1,
+          "description": "Upstream page number",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Steam page-size option; the home sort may ignore it",
+          "enum": [
+            9,
+            18,
+            30
+          ],
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-guides-author": {
+      "id": "steam-guides-author",
+      "method": "GET",
+      "path": "/steam/guides/authors/{profile}",
+      "pathParams": [
+        "profile"
+      ],
+      "queryParams": [
+        {
+          "name": "view",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "items",
+            "favorited"
+          ]
+        },
+        {
+          "name": "appid",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "schinese",
+            "tchinese",
+            "japanese",
+            "koreana",
+            "thai",
+            "indonesian",
+            "malay",
+            "bulgarian",
+            "czech",
+            "danish",
+            "german",
+            "spanish",
+            "latam",
+            "greek",
+            "french",
+            "italian",
+            "hungarian",
+            "dutch",
+            "norwegian",
+            "polish",
+            "portuguese",
+            "brazilian",
+            "romanian",
+            "russian",
+            "finnish",
+            "swedish",
+            "turkish",
+            "vietnamese",
+            "ukrainian"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "9",
+            "18",
+            "30"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric SteamID or vanity profile name",
+          "in": "path",
+          "name": "profile",
+          "required": true,
+          "type": "string",
+          "x-example": "ISovenok"
+        },
+        {
+          "default": "items",
+          "description": "Profile guide list",
+          "enum": [
+            "items",
+            "favorited"
+          ],
+          "in": "query",
+          "name": "view",
+          "type": "string"
+        },
+        {
+          "description": "Game app id from /steam/guides/authors/{profile}/discovery; 0 selects all games",
+          "in": "query",
+          "name": "appid",
+          "type": "string",
+          "x-example": "440"
+        },
+        {
+          "description": "Steam Community interface locale; does not filter guides",
+          "enum": [
+            "schinese",
+            "tchinese",
+            "japanese",
+            "koreana",
+            "thai",
+            "indonesian",
+            "malay",
+            "bulgarian",
+            "czech",
+            "danish",
+            "german",
+            "spanish",
+            "latam",
+            "greek",
+            "french",
+            "italian",
+            "hungarian",
+            "dutch",
+            "norwegian",
+            "polish",
+            "portuguese",
+            "brazilian",
+            "romanian",
+            "russian",
+            "finnish",
+            "swedish",
+            "turkish",
+            "vietnamese",
+            "ukrainian"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Upstream page number",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Steam page-size choice",
+          "enum": [
+            9,
+            18,
+            30
+          ],
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-guides-author-discovery": {
+      "id": "steam-guides-author-discovery",
+      "method": "GET",
+      "path": "/steam/guides/authors/{profile}/discovery",
+      "pathParams": [
+        "profile"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric SteamID or vanity profile name",
+          "in": "path",
+          "name": "profile",
+          "required": true,
+          "type": "string",
+          "x-example": "ISovenok"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-guides-discovery": {
+      "id": "steam-guides-discovery",
+      "method": "GET",
+      "path": "/steam/guides/discovery",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "appid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam app id",
+          "in": "query",
+          "name": "appid",
+          "required": true,
+          "type": "string",
+          "x-example": "440"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-guides-featured": {
+      "id": "steam-guides-featured",
+      "method": "GET",
+      "path": "/steam/guides/featured",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-guide": {
+      "id": "steam-guide",
+      "method": "GET",
+      "path": "/steam/guides/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam published guide id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "3852935363"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-guide-comments": {
+      "id": "steam-guide-comments",
+      "method": "GET",
+      "path": "/steam/guides/{id}/comments",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "owner_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam published guide id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "3852935363"
+        },
+        {
+          "description": "Numeric SteamID of the guide owner",
+          "in": "query",
+          "name": "owner_id",
+          "required": true,
+          "type": "string",
+          "x-example": "76561198725390012"
+        },
+        {
+          "default": 0,
+          "description": "Comment offset",
+          "in": "query",
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "default": 10,
+          "description": "Comments per page (maximum 100)",
+          "in": "query",
+          "name": "count",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-items": {
+      "id": "steam-items",
+      "method": "GET",
+      "path": "/steam/items",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "appids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "include",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated numeric app ids (max 100)",
+          "in": "query",
+          "name": "appids",
+          "required": true,
+          "type": "string",
+          "x-example": "570,730,1623730"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "english",
+          "description": "Steam store language name",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        },
+        {
+          "description": "Optional comma-separated blocks to add to each item, returned in its extras: assets, screenshots, trailers, ratings, full_description, supported_languages, links, included_items, assets_without_overrides, or all (default none)",
+          "in": "query",
+          "name": "include",
+          "type": "string",
+          "x-example": "screenshots,trailers"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-news": {
+      "id": "steam-news",
+      "method": "GET",
+      "path": "/steam/news",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "appid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "maxlength",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam app id",
+          "in": "query",
+          "name": "appid",
+          "required": true,
+          "type": "string",
+          "x-example": "570"
+        },
+        {
+          "default": 10,
+          "description": "Number of posts (max 50)",
+          "in": "query",
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "default": 300,
+          "description": "Max characters of each post body; default 300, set -1 for full content",
+          "in": "query",
+          "name": "maxlength",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-package": {
+      "id": "steam-package",
+      "method": "GET",
+      "path": "/steam/package",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "packageid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam package id",
+          "in": "query",
+          "name": "packageid",
+          "required": true,
+          "type": "string",
+          "x-example": "68179"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-players": {
+      "id": "steam-players",
+      "method": "GET",
+      "path": "/steam/players",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "appid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam app id",
+          "in": "query",
+          "name": "appid",
+          "required": true,
+          "type": "string",
+          "x-example": "570"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-reviews": {
+      "id": "steam-reviews",
+      "method": "GET",
+      "path": "/steam/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "appid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "recent",
+            "updated",
+            "all"
+          ]
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "review_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "positive",
+            "negative"
+          ]
+        },
+        {
+          "name": "purchase_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "steam",
+            "non_steam_purchase"
+          ]
+        },
+        {
+          "name": "day_range",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "num_per_page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam app id",
+          "in": "query",
+          "name": "appid",
+          "required": true,
+          "type": "string",
+          "x-example": "570"
+        },
+        {
+          "default": "recent",
+          "description": "Sort order",
+          "enum": [
+            "recent",
+            "updated",
+            "all"
+          ],
+          "in": "query",
+          "name": "filter",
+          "type": "string"
+        },
+        {
+          "default": "english",
+          "description": "Steam language name or 'all'",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "default": "all",
+          "description": "Review sentiment filter",
+          "enum": [
+            "all",
+            "positive",
+            "negative"
+          ],
+          "in": "query",
+          "name": "review_type",
+          "type": "string"
+        },
+        {
+          "default": "all",
+          "description": "Purchase source filter",
+          "enum": [
+            "all",
+            "steam",
+            "non_steam_purchase"
+          ],
+          "in": "query",
+          "name": "purchase_type",
+          "type": "string"
+        },
+        {
+          "default": 365,
+          "description": "Look-back window in days (filter=all only, max 365)",
+          "in": "query",
+          "name": "day_range",
+          "type": "integer"
+        },
+        {
+          "default": 20,
+          "description": "Reviews per page (max 100)",
+          "in": "query",
+          "name": "num_per_page",
+          "type": "integer"
+        },
+        {
+          "default": "*",
+          "description": "Pagination cursor from the previous page",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-reviews-histogram": {
+      "id": "steam-reviews-histogram",
+      "method": "GET",
+      "path": "/steam/reviews/histogram",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "appid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam app id",
+          "in": "query",
+          "name": "appid",
+          "required": true,
+          "type": "string",
+          "x-example": "570"
+        },
+        {
+          "default": "english",
+          "description": "Steam language name or 'all'",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-search": {
+      "id": "steam-search",
+      "method": "GET",
+      "path": "/steam/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "term",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search term",
+          "in": "query",
+          "name": "term",
+          "required": true,
+          "type": "string",
+          "x-example": "portal"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-search-results": {
+      "id": "steam-search-results",
+      "method": "GET",
+      "path": "/steam/search/results",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "term",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Relevance",
+            "Released_DESC",
+            "Name_ASC",
+            "Price_ASC",
+            "Price_DESC",
+            "Reviews_DESC"
+          ]
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search term",
+          "in": "query",
+          "name": "term",
+          "required": true,
+          "type": "string",
+          "x-example": "roguelike"
+        },
+        {
+          "default": 0,
+          "description": "Result offset for pagination",
+          "in": "query",
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "default": 25,
+          "description": "Results per page (max 100)",
+          "in": "query",
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "default": "Relevance",
+          "description": "Sort order",
+          "enum": [
+            "Relevance",
+            "Released_DESC",
+            "Name_ASC",
+            "Price_ASC",
+            "Price_DESC",
+            "Reviews_DESC"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-steamspy": {
+      "id": "steam-steamspy",
+      "method": "GET",
+      "path": "/steam/steamspy",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "appid",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Steam app id",
+          "in": "query",
+          "name": "appid",
+          "required": true,
+          "type": "string",
+          "x-example": "570"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-tags": {
+      "id": "steam-tags",
+      "method": "GET",
+      "path": "/steam/tags",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tags",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "untags",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category1",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category2",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category3",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "os",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "maxprice",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "specials",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "hidef2p",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "deck_compatibility",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "vrsupport",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "globaltopsellers",
+            "topsellers",
+            "popularnew",
+            "comingsoon"
+          ]
+        },
+        {
+          "name": "supportedlang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Relevance",
+            "Released_DESC",
+            "Name_ASC",
+            "Price_ASC",
+            "Price_DESC",
+            "Reviews_DESC"
+          ]
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated numeric community tag ids (all must match); resolve ids via /steam/tags/list",
+          "in": "query",
+          "name": "tags",
+          "type": "string",
+          "x-example": "492,4136"
+        },
+        {
+          "description": "Comma-separated numeric community tag ids to EXCLUDE",
+          "in": "query",
+          "name": "untags",
+          "type": "string",
+          "x-example": "4136"
+        },
+        {
+          "description": "Numeric Steam store category id (e.g. 998 games, 21 dlc)",
+          "in": "query",
+          "name": "category1",
+          "type": "string",
+          "x-example": "998"
+        },
+        {
+          "description": "Additional numeric store category id (feature)",
+          "in": "query",
+          "name": "category2",
+          "type": "string",
+          "x-example": "29"
+        },
+        {
+          "description": "Additional numeric store category id (feature)",
+          "in": "query",
+          "name": "category3",
+          "type": "string",
+          "x-example": "3"
+        },
+        {
+          "description": "Comma-separated platform filter subset of: win, mac, linux",
+          "in": "query",
+          "name": "os",
+          "type": "string",
+          "x-example": "win,linux"
+        },
+        {
+          "description": "Maximum price as whole cents in the cc currency, or the literal 'free'",
+          "in": "query",
+          "name": "maxprice",
+          "type": "string",
+          "x-example": "2000"
+        },
+        {
+          "default": false,
+          "description": "Only discounted titles",
+          "in": "query",
+          "name": "specials",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "description": "Hide free-to-play titles",
+          "in": "query",
+          "name": "hidef2p",
+          "type": "boolean"
+        },
+        {
+          "description": "Steam Deck compatibility filter: 1 unsupported, 2 playable, 3 verified",
+          "enum": [
+            "1",
+            "2",
+            "3"
+          ],
+          "in": "query",
+          "name": "deck_compatibility",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated VR-support filter ids (e.g. 401 seated, 402 standing, 403 roomscale)",
+          "in": "query",
+          "name": "vrsupport",
+          "type": "string",
+          "x-example": "401"
+        },
+        {
+          "description": "Curated preset applied within the other facets",
+          "enum": [
+            "globaltopsellers",
+            "topsellers",
+            "popularnew",
+            "comingsoon"
+          ],
+          "in": "query",
+          "name": "filter",
+          "type": "string"
+        },
+        {
+          "description": "Only titles supporting this Steam language name",
+          "in": "query",
+          "name": "supportedlang",
+          "type": "string",
+          "x-example": "english"
+        },
+        {
+          "default": "Relevance",
+          "description": "Sort order",
+          "enum": [
+            "Relevance",
+            "Released_DESC",
+            "Name_ASC",
+            "Price_ASC",
+            "Price_DESC",
+            "Reviews_DESC"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Result offset for pagination",
+          "in": "query",
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "default": 25,
+          "description": "Results per page (max 100)",
+          "in": "query",
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-tags-list": {
+      "id": "steam-tags-list",
+      "method": "GET",
+      "path": "/steam/tags/list",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "english",
+          "description": "Steam store language name for the tag labels",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "steam-top-sellers": {
+      "id": "steam-top-sellers",
+      "method": "GET",
+      "path": "/steam/top-sellers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "start_date",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "us",
+          "description": "Country code (ISO) whose weekly sales ranking is returned",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "english",
+          "description": "Steam store language name",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based rank offset of the page (Steam page_start); the next_page_start value in extras is the following page",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 0,
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "description": "Page size, 1-100 (Steam page_count); omit for Steam's default page of 20 ranks",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "description": "Unix seconds inside the weekly chart you want; Steam snaps it to that chart week and returns the latest week for a future value",
+          "in": "query",
+          "name": "start_date",
+          "type": "integer",
+          "x-example": 1794268800
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
